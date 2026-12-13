@@ -6,13 +6,20 @@ const GLYPHS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789#%&@";
 interface ScrambleTextProps {
   text: string;
   className?: string;
+  charClassName?: string;
   durationMs?: number;
 }
 
 /**
  * Embaralha as letras antes de fixar o texto, como um código sendo decifrado.
+ * Com `charClassName`, cada caractere fica numa célula própria (útil para largura fixa).
  */
-export function ScrambleText({ text, className, durationMs = 700 }: ScrambleTextProps) {
+export function ScrambleText({
+  text,
+  className,
+  charClassName,
+  durationMs = 700,
+}: ScrambleTextProps) {
   const reduced = useReducedFx();
   const [shown, setShown] = useState(text);
 
@@ -34,9 +41,16 @@ export function ScrambleText({ text, className, durationMs = 700 }: ScrambleText
     return () => cancelAnimationFrame(frame);
   }, [text, durationMs, reduced]);
 
+  const visible = reduced ? text : shown;
   return (
     <span className={className} aria-label={text}>
-      {reduced ? text : shown}
+      {charClassName
+        ? [...visible].map((char, i) => (
+            <span key={i} className={charClassName} aria-hidden>
+              {char}
+            </span>
+          ))
+        : visible}
     </span>
   );
 }

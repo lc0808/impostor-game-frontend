@@ -45,12 +45,16 @@ export function RoomCodeHero({ code }: { code: string }) {
         {UI_MESSAGES.LOBBY.CODE_CAPTION}
       </span>
       <motion.p
-        className="font-display text-ink text-6xl font-black tracking-[0.15em] [text-shadow:0_0_24px_#ff2e63,0_0_2px_#fff] sm:text-7xl"
+        className="font-display text-ink @container w-full max-w-xs font-black [text-shadow:0_0_24px_#ff2e63,0_0_2px_#fff]"
         initial={{ scale: 0.6, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", stiffness: 200, damping: 14 }}
       >
-        <ScrambleText text={code} />
+        <ScrambleText
+          text={code}
+          className="grid grid-cols-5 text-[min(4rem,15cqw)] leading-none"
+          charClassName="flex justify-center"
+        />
       </motion.p>
       <div className="flex w-full gap-2">
         <Button variant="ghost" size="sm" block onClick={copy}>
