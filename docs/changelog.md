@@ -4,8 +4,11 @@
 
 ### 🎨 Ajustes visuais
 
-- Avatares redesenhados: ficha redonda com anel colorido e a inicial sempre centralizada e legível. `[melhoria]`
 - A carta revela a palavra nítida, sem borrar nem dar aquele "reajuste" ao segurar. `[correção]`
+- A carta do impostor agora é idêntica à da tripulação (mesma cor, brilho e vibração): o reflexo da tela no rosto não entrega mais ninguém. `[correção]`
+- Palavras longas se ajustam ao tamanho da carta e do resultado, sem transbordar. `[correção]`
+- O código da sala fica centralizado, com o mesmo espaço dos dois lados. `[correção]`
+- Avatares em tom neutro, com a inicial reta e bem centralizada, e menos cores competindo na tela. `[melhoria]`
 
 ### ✨ Funcionalidades
 
