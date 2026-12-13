@@ -1,18 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { ANA, BIA } from "@/test/fixtures";
-import { AVATAR_SHAPES, avatarFor } from "../avatar";
+import { avatarFor } from "../avatar";
 
 describe("avatarFor", () => {
   it("is stable for the same player", () => {
     expect(avatarFor(ANA)).toEqual(avatarFor(ANA));
   });
 
-  it("returns a known shape and a hue between 0 and 359", () => {
-    const avatar = avatarFor(BIA);
+  it("returns hues between 0 and 359 with the accent close to the main hue", () => {
+    const { hue, accentHue } = avatarFor(BIA);
 
-    expect(AVATAR_SHAPES).toContain(avatar.shape);
-    expect(avatar.hue).toBeGreaterThanOrEqual(0);
-    expect(avatar.hue).toBeLessThan(360);
+    expect(hue).toBeGreaterThanOrEqual(0);
+    expect(hue).toBeLessThan(360);
+    const distance = (accentHue - hue + 360) % 360;
+    expect(distance).toBeGreaterThanOrEqual(30);
+    expect(distance).toBeLessThanOrEqual(70);
   });
 
   it("spreads different players", () => {
