@@ -85,6 +85,7 @@ export const UI_MESSAGES = {
     HOLD: "Segure para ver sua carta",
     HOLDING_HINT: "Solte para esconder",
     YOU_ARE: "Você é o",
+    YOUR_WORD: "Sua palavra",
     IMPOSTOR: "IMPOSTOR",
     IMPOSTOR_HINT: "Descubra a palavra sem se entregar.",
     CREW_HINT: "Dê dicas sem entregar a palavra.",

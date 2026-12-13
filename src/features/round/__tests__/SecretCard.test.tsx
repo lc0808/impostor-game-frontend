@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { UI_MESSAGES } from "@/constants/uiMessages";
+import * as haptics from "@/lib/haptics";
 import { SecretCard } from "../SecretCard";
 
 describe("SecretCard", () => {
@@ -38,5 +39,26 @@ describe("SecretCard", () => {
     expect(screen.getByText("Arroz")).toBeInTheDocument();
     fireEvent.keyUp(card, { key: " " });
     expect(screen.queryByText("Arroz")).toBeNull();
+  });
+
+  it("looks exactly the same for crew and impostor, so the glow on faces reveals nothing", () => {
+    const buzz = vi.spyOn(haptics, "buzz").mockImplementation(() => undefined);
+    const styleOf = (role: "crew" | "impostor") => {
+      const { unmount } = render(
+        <SecretCard role={role} word={role === "crew" ? "Arroz" : null} />,
+      );
+      fireEvent.pointerDown(screen.getByRole("button", { name: UI_MESSAGES.ROUND.HOLD }));
+      const front = screen.getByTestId("card-front");
+      const look = {
+        card: front.className,
+        word: screen.getByTestId("card-word").className,
+        icon: front.querySelector("svg")?.getAttribute("class"),
+      };
+      unmount();
+      return look;
+    };
+
+    expect(styleOf("impostor")).toEqual(styleOf("crew"));
+    expect(buzz.mock.calls[0]).toEqual(buzz.mock.calls[1]);
   });
 });

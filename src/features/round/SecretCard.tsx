@@ -1,10 +1,10 @@
 import { Eye, Fingerprint } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
-import { GlitchText } from "@/components/fx/GlitchText";
 import { UI_MESSAGES } from "@/constants/uiMessages";
 import { cn } from "@/lib/cn";
 import { useReducedFx } from "@/lib/fx";
+import { fitWordFontSize } from "@/lib/wordFit";
 import { buzz } from "@/lib/haptics";
 import { playSound } from "@/lib/sound";
 
@@ -16,6 +16,8 @@ interface SecretCardProps {
 /**
  * Carta secreta: só mostra o conteúdo enquanto o jogador segura (dedo, mouse ou espaço).
  * Fora disso, o conteúdo nem existe na página — ninguém espia por cima do ombro.
+ * A frente é idêntica para impostor e tripulação (cor, brilho, vibração): só o texto muda,
+ * para o reflexo da tela no rosto não entregar ninguém.
  */
 export function SecretCard({ role, word }: SecretCardProps) {
   const [holding, setHolding] = useState(false);
@@ -23,13 +25,13 @@ export function SecretCard({ role, word }: SecretCardProps) {
   const impostor = role === "impostor";
 
   /**
-   * Vira a carta com som e vibração (mais forte para o impostor).
+   * Vira a carta com som e vibração iguais para todos os papéis.
    */
   function reveal() {
     if (holding) return;
     setHolding(true);
     playSound("flip");
-    buzz(impostor ? [40, 30, 90] : 15);
+    buzz(15);
   }
 
   return (
@@ -62,34 +64,30 @@ export function SecretCard({ role, word }: SecretCardProps) {
             initial={reduced ? { opacity: 0 } : { rotateY: -90 }}
             animate={reduced ? { opacity: 1 } : { rotateY: 0 }}
             transition={{ duration: 0.14, ease: "easeOut" }}
-            className={cn(
-              "absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-hidden rounded-[2rem] border-2 p-6 text-center",
-              impostor
-                ? "border-impostor bg-[radial-gradient(circle_at_50%_30%,#3a0716,#12101c_70%)] shadow-[var(--shadow-neon-red)]"
-                : "border-crew bg-[radial-gradient(circle_at_50%_30%,#06303a,#12101c_70%)] shadow-[var(--shadow-neon-cyan)]",
-            )}
+            className="border-ink/25 @container absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-hidden rounded-[2rem] border-2 bg-[radial-gradient(circle_at_50%_30%,#221e38,#12101c_70%)] p-6 text-center shadow-[0_0_40px_#f4f1ff22]"
           >
             <div className="scanlines absolute inset-0 opacity-60" />
-            {impostor ? (
-              <div className="relative flex flex-col items-center gap-3">
-                <span className="text-muted text-xs tracking-[0.3em] uppercase">
-                  {UI_MESSAGES.ROUND.YOU_ARE}
-                </span>
-                <GlitchText
-                  text={UI_MESSAGES.ROUND.IMPOSTOR}
-                  className="font-display text-impostor text-4xl font-black [text-shadow:0_0_30px_#ff2e63]"
-                />
-                <p className="text-ink/80 text-sm">{UI_MESSAGES.ROUND.IMPOSTOR_HINT}</p>
-              </div>
-            ) : (
-              <div className="relative flex flex-col items-center gap-3">
-                <Eye className="text-crew size-6" aria-hidden />
-                <span className="font-display text-ink text-4xl leading-tight font-black break-words [text-shadow:0_0_24px_#22e4ff]">
-                  {word}
-                </span>
-                <p className="text-ink/70 text-sm">{UI_MESSAGES.ROUND.CREW_HINT}</p>
-              </div>
-            )}
+            <div className="relative flex flex-col items-center gap-3">
+              <Eye className="text-muted size-6" aria-hidden />
+              <span className="text-muted text-xs tracking-[0.3em] uppercase">
+                {impostor ? UI_MESSAGES.ROUND.YOU_ARE : UI_MESSAGES.ROUND.YOUR_WORD}
+              </span>
+              <span
+                data-testid="card-word"
+                className="font-display text-ink leading-tight font-black [text-shadow:0_0_20px_#f4f1ff55]"
+                style={{
+                  fontSize: fitWordFontSize(
+                    impostor ? UI_MESSAGES.ROUND.IMPOSTOR : (word ?? ""),
+                    2.25,
+                  ),
+                }}
+              >
+                {impostor ? UI_MESSAGES.ROUND.IMPOSTOR : word}
+              </span>
+              <p className="text-ink/70 text-sm">
+                {impostor ? UI_MESSAGES.ROUND.IMPOSTOR_HINT : UI_MESSAGES.ROUND.CREW_HINT}
+              </p>
+            </div>
           </motion.div>
         ) : (
           <CardBack />
