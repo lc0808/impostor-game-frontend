@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { useReducedFx } from "@/lib/fx";
 import { buzz } from "@/lib/haptics";
 import { outcomeFor } from "@/lib/round";
+import { fitWordFontSize } from "@/lib/wordFit";
 import { playSound } from "@/lib/sound";
 import type { RoomView } from "@/protocol/views";
 import { GameHeader } from "../shell/GameHeader";
@@ -40,12 +41,13 @@ export function ResultPage({ view }: { view: RoomView }) {
       {impostorsWon && !reduced ? <CorruptedOverlay /> : null}
       <GameHeader view={view} />
 
-      <section className="flex flex-col items-center gap-2 text-center">
+      <section className="@container flex flex-col items-center gap-2 text-center">
         <span className="text-muted text-xs tracking-[0.3em] uppercase">
           {UI_MESSAGES.RESULT.WORD_WAS}
         </span>
         <motion.span
-          className="font-display text-ink text-5xl leading-tight font-black break-words [text-shadow:0_0_30px_#22e4ff]"
+          className="font-display text-ink leading-tight font-black [text-shadow:0_0_30px_#22e4ff]"
+          style={{ fontSize: fitWordFontSize(round.secretWord ?? "", 3) }}
           initial={{ scale: 2.2, opacity: 0, filter: "blur(12px)" }}
           animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
           transition={{ type: "spring", stiffness: 160, damping: 16 }}

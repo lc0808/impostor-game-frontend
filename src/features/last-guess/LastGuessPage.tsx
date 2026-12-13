@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { Button } from "@/components/ui/Button";
 import { fillMessage, UI_MESSAGES } from "@/constants/uiMessages";
 import { useAction } from "@/hooks/useAction";
+import { fitWordFontSize } from "@/lib/wordFit";
 import type { RoomView } from "@/protocol/views";
 import { GameHeader } from "../shell/GameHeader";
 import { Countdown321 } from "./Countdown321";
@@ -46,7 +47,7 @@ export function LastGuessPage({ view }: { view: RoomView }) {
 
       {!me ? (
         <motion.div
-          className="panel flex flex-col items-center gap-3 p-5 text-center"
+          className="panel @container flex flex-col items-center gap-3 p-5 text-center"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1 }}
@@ -56,7 +57,10 @@ export function LastGuessPage({ view }: { view: RoomView }) {
               <span className="text-muted text-xs tracking-[0.3em] uppercase">
                 {UI_MESSAGES.LAST_GUESS.YOUR_WORD}
               </span>
-              <span className="font-display text-crew text-3xl font-black [text-shadow:0_0_20px_#22e4ff]">
+              <span
+                className="font-display text-crew font-black [text-shadow:0_0_20px_#22e4ff]"
+                style={{ fontSize: fitWordFontSize(round.secretWord, 1.875) }}
+              >
                 {round.secretWord}
               </span>
             </>
