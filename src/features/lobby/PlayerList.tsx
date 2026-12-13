@@ -73,7 +73,7 @@ function PlayerSlot({ player, isMe, kickable, onKick }: PlayerSlotProps) {
         isMe && "border-crew/30 bg-crew/5",
       )}
     >
-      <Avatar playerId={player.id} name={player.name} offline={offline} />
+      <Avatar name={player.name} offline={offline} />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <span className={cn("truncate font-semibold", offline && "text-muted")}>{player.name}</span>
         <div className="flex flex-wrap gap-1">

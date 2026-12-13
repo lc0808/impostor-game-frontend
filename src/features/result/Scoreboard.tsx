@@ -30,7 +30,7 @@ export function Scoreboard({ view }: { view: RoomView }) {
             )}
           >
             <span className="text-muted w-5 text-center font-mono text-sm">{i + 1}</span>
-            <Avatar playerId={row.id} name={row.name} className="size-9" />
+            <Avatar name={row.name} className="size-9" />
             <span className="flex-1 truncate font-semibold">{row.name}</span>
             {i === 0 && row.points > 0 ? <Crown className="text-acid size-4" aria-hidden /> : null}
             <span className="text-acid font-mono font-bold">

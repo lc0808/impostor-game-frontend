@@ -69,12 +69,7 @@ export function RoundPage({ view }: { view: RoomView }) {
         <ul className="flex flex-wrap justify-center gap-3">
           {players.map((p) => (
             <li key={p.id} className="flex w-14 flex-col items-center gap-1">
-              <Avatar
-                playerId={p.id}
-                name={p.name}
-                offline={p.connection === "disconnected"}
-                className="size-10"
-              />
+              <Avatar name={p.name} offline={p.connection === "disconnected"} className="size-10" />
               <span className="text-muted w-full truncate text-center text-[11px]">{p.name}</span>
               {p.isHost ? <Badge tone="acid">{UI_MESSAGES.LOBBY.HOST}</Badge> : null}
             </li>

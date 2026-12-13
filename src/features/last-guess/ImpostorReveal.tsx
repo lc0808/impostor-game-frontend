@@ -32,7 +32,7 @@ export function ImpostorReveal({ impostors }: { impostors: ImpostorView[] }) {
             animate={{ opacity: 1, scale: 1, filter: "brightness(1) blur(0px)" }}
             transition={{ delay: 0.5 + i * 0.25, type: "spring", stiffness: 180, damping: 14 }}
           >
-            <Avatar playerId={imp.id} name={imp.name} className="size-20" />
+            <Avatar name={imp.name} className="size-20" />
             <GlitchText
               text={imp.name}
               className="font-display text-impostor text-2xl font-black [text-shadow:0_0_24px_#ff2e63]"
