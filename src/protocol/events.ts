@@ -1,4 +1,6 @@
 import type { Ack } from "./errors";
+import type { JoinResult, RoomView } from "./views";
+
 export interface CreateRoomPayload {
   playerName: string;
 }
@@ -9,21 +11,31 @@ export interface JoinRoomPayload {
 export interface KickPlayerPayload {
   playerId: string;
 }
-import type { JoinResult, RoomView } from "./views";
+export interface UpdateSettingsPayload {
+  impostorCount?: number;
+  categoryId?: string;
+  lastGuessSeconds?: number;
+}
+export interface GuessPayload {
+  guess: string;
+}
+type Empty = Record<string, never>;
+type Handler<P, T = null> = (payload: P, ack: (res: Ack<T>) => void) => void;
 
 export interface ClientToServerEvents {
-  "room:create": (payload: CreateRoomPayload, ack: (res: Ack<JoinResult>) => void) => void;
-  "room:join": (payload: JoinRoomPayload, ack: (res: Ack<JoinResult>) => void) => void;
-  "room:leave": (payload: Record<string, never>, ack: (res: Ack<null>) => void) => void;
-  "room:kick": (payload: KickPlayerPayload, ack: (res: Ack<null>) => void) => void;
+  "room:create": Handler<CreateRoomPayload, JoinResult>;
+  "room:join": Handler<JoinRoomPayload, JoinResult>;
+  "room:leave": Handler<Empty>;
+  "room:kick": Handler<KickPlayerPayload>;
+  "room:updateSettings": Handler<UpdateSettingsPayload>;
+  "round:start": Handler<Empty>;
+  "round:end": Handler<Empty>;
+  "guess:submit": Handler<GuessPayload>;
+  "round:skipGuess": Handler<Empty>;
+  "room:backToLobby": Handler<Empty>;
 }
 
 export interface ServerToClientEvents {
   "room:snapshot": (view: RoomView) => void;
   "session:replaced": () => void;
-}
-
-export interface HandshakeAuth {
-  sessionToken?: string;
-  protocolVersion: number;
 }
