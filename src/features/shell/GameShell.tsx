@@ -1,5 +1,5 @@
 import { MonitorSmartphone, Radar, RefreshCw } from "lucide-react";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { toast } from "sonner";
 import { ConnectionOverlay } from "@/components/connection/ConnectionOverlay";
 import { FullScreenMessage } from "@/components/connection/FullScreenMessage";
@@ -10,9 +10,7 @@ import type { RoomView } from "@/protocol/views";
 import { getConnection } from "@/realtime/instance";
 import { useSessionStore } from "@/store/sessionStore";
 import { LobbyPage } from "../lobby/LobbyPage";
-import { LastGuessPage } from "../last-guess/LastGuessPage";
-import { ResultPage } from "../result/ResultPage";
-import { RoundPage } from "../round/RoundPage";
+import { LastGuessPage, ResultPage, RoundPage } from "./lazyScreens";
 
 /**
  * Decide o que mostrar a partir da sessão e do snapshot: a fase da sala manda, não a URL.
@@ -79,7 +77,9 @@ export function GameShell({ children }: { children: React.ReactNode }) {
     return (
       <>
         {overlay}
-        <PhaseScreen view={view} />
+        <Suspense fallback={<PhaseLoading />}>
+          <PhaseScreen view={view} />
+        </Suspense>
       </>
     );
   }
@@ -106,4 +106,18 @@ function PhaseScreen({ view }: { view: RoomView }) {
     case "RESULT":
       return <ResultPage key="result" view={view} />;
   }
+}
+
+/**
+ * Tela curta enquanto o código da fase é baixado (só na primeira vez).
+ */
+function PhaseLoading() {
+  return (
+    <FullScreenMessage
+      icon={
+        <Radar className="text-crew size-12 animate-spin [animation-duration:2s]" aria-hidden />
+      }
+      title={UI_MESSAGES.CONNECTION.LOADING}
+    />
+  );
 }

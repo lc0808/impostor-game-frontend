@@ -98,7 +98,7 @@ describe("GameShell", () => {
     ["PLAYING", UI_MESSAGES.ROUND.HOLD],
     ["LAST_GUESS", UI_MESSAGES.LAST_GUESS.REVEAL_ONE],
     ["RESULT", UI_MESSAGES.RESULT.WORD_WAS],
-  ] as const)("renders the %s phase", (phase, text) => {
+  ] as const)("renders the %s phase", async (phase, text) => {
     withSession();
     useRoomStore.getState().applySnapshot(
       gameView(phase, {
@@ -110,6 +110,6 @@ describe("GameShell", () => {
 
     renderShell();
 
-    expect(screen.getAllByText(text).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText(text)).length).toBeGreaterThan(0);
   });
 });

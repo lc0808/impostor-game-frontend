@@ -8,6 +8,7 @@
 - Chute final com contagem 3-2-1, holofote no impostor e timer que treme nos últimos segundos. `[funcionalidade principal]`
 - Resultado com confete para a tripulação, tela "corrompida" quando o impostor acerta, e placar da sala. `[melhoria]`
 - Efeitos sonoros curtos com botão de mudo. `[melhoria]`
+- O jogo abre mais rápido no celular: as telas da partida são baixadas em segundo plano enquanto vocês estão no lobby. `[melhoria]`
 
 - Crie uma sala e convide a galera pelo código de 5 letras, por link ou pelo compartilhamento do celular. `[funcionalidade principal]`
 - Reconexão automática. Se a internet cair, o jogo avisa na hora e volta sozinho para a sua sala; fechar e reabrir a aba também te devolve ao mesmo lugar. `[funcionalidade principal]`

@@ -10,6 +10,7 @@ import { Logo } from "../home/Logo";
 import { FxToggle } from "../shell/FxToggle";
 import { ConfirmModal } from "./ConfirmModal";
 import { HostPanel } from "./HostPanel";
+import { prefetchGameScreens } from "../shell/lazyScreens";
 import { SettingsPanel } from "./SettingsPanel";
 import { PlayerList } from "./PlayerList";
 import { RoomCodeHero } from "./RoomCodeHero";
@@ -23,6 +24,8 @@ export function LobbyPage({ view }: { view: RoomView }) {
   const [kickTarget, setKickTarget] = useState<PlayerView | null>(null);
   const leave = useAction("room:leave");
   const kick = useAction("room:kick");
+
+  useEffect(() => prefetchGameScreens(), []);
   useHostChangeToast(view);
 
   /**

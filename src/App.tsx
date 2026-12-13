@@ -1,4 +1,3 @@
-import { installSoundUnlock } from "@/lib/sound";
 import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { Toaster } from "sonner";
@@ -8,6 +7,7 @@ import { HomePage } from "@/features/home/HomePage";
 import { JoinPage } from "@/features/home/JoinPage";
 import { GameShell } from "@/features/shell/GameShell";
 import { useReducedFx } from "@/lib/fx";
+import { installSoundUnlock } from "@/lib/sound";
 import { getConnection } from "@/realtime/instance";
 
 /**
@@ -15,8 +15,6 @@ import { getConnection } from "@/realtime/instance";
  */
 export function App() {
   const reduced = useReducedFx();
-
-  useEffect(() => installSoundUnlock(), []);
 
   useEffect(() => {
     getConnection().start();
