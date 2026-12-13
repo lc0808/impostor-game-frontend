@@ -40,6 +40,20 @@ Sombras: `--shadow-neon-red`, `--shadow-neon-cyan`.
 
 Classes utilitárias: `.panel` (vidro escuro), `.glitch`, `.grain`, `.scanlines`.
 
+## Componentes do jogo (`src/features`)
+
+- `SettingsPanel` — categorias em grade de ícones (radiogroup), seletor +/− de impostores limitado pelos online, tempo do chute em segmentos.
+- `SecretCard` — carta 3D "segure para ver": o conteúdo só existe no DOM enquanto está pressionada (ponteiro ou espaço/Enter); impostor em vermelho com glitch e vibração forte, palavra em ciano.
+- `Countdown321` — blackout com 3-2-1 (500 ms por número) ao abrir o chute final; calculado do horário do servidor, não reaparece ao recarregar.
+- `ImpostorReveal` — holofote cônico + avatar entrando com flash e nome em glitch.
+- `RingTimer` — anel SVG a partir de `phaseEndsAt + clockOffset`; nos últimos 10 s vermelho, tremendo e com tique.
+- `GuessTerminal` — campo de chute estilo terminal (`>` e `$` decorativos).
+- `ResultPage` — palavra entrando com zoom/blur; confete ciano/ácido para tripulação, overlay "corrompido" + shake quando o impostor vence; `Scoreboard` em cascata.
+
+## Som
+
+`src/lib/sound.ts` sintetiza efeitos com Web Audio (sem arquivos): `start`, `flip`, `tick`, `reveal`, `win`, `lose`, `tap`. Mudo até o primeiro toque na tela; toggle persistido em `impostor:sound`.
+
 ## Animação
 
 - Motion para entrada/saída e interação; CSS para efeitos contínuos.
