@@ -6,10 +6,13 @@ import { FullScreenMessage } from "@/components/connection/FullScreenMessage";
 import { Button } from "@/components/ui/Button";
 import { UI_MESSAGES } from "@/constants/uiMessages";
 import { useRoom } from "@/hooks/useRoom";
+import type { RoomView } from "@/protocol/views";
 import { getConnection } from "@/realtime/instance";
 import { useSessionStore } from "@/store/sessionStore";
 import { LobbyPage } from "../lobby/LobbyPage";
-import { RoundPlaceholder } from "../round/RoundPlaceholder";
+import { LastGuessPage } from "../last-guess/LastGuessPage";
+import { ResultPage } from "../result/ResultPage";
+import { RoundPage } from "../round/RoundPage";
 
 /**
  * Decide o que mostrar a partir da sessão e do snapshot: a fase da sala manda, não a URL.
@@ -76,7 +79,7 @@ export function GameShell({ children }: { children: React.ReactNode }) {
     return (
       <>
         {overlay}
-        {view.phase === "LOBBY" ? <LobbyPage view={view} /> : <RoundPlaceholder />}
+        <PhaseScreen view={view} />
       </>
     );
   }
@@ -87,4 +90,20 @@ export function GameShell({ children }: { children: React.ReactNode }) {
       {children}
     </>
   );
+}
+
+/**
+ * Tela da fase atual da sala; a chave por fase reinicia as animações de entrada.
+ */
+function PhaseScreen({ view }: { view: RoomView }) {
+  switch (view.phase) {
+    case "LOBBY":
+      return <LobbyPage key="lobby" view={view} />;
+    case "PLAYING":
+      return <RoundPage key={`round-${view.round?.number ?? 0}`} view={view} />;
+    case "LAST_GUESS":
+      return <LastGuessPage key="last-guess" view={view} />;
+    case "RESULT":
+      return <ResultPage key="result" view={view} />;
+  }
 }

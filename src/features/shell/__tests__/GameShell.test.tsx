@@ -6,7 +6,7 @@ import { setConnectionForTests } from "@/realtime/instance";
 import { useRoomStore } from "@/store/roomStore";
 import { useSessionStore } from "@/store/sessionStore";
 import { FakeSocket } from "@/test/FakeSocket";
-import { lobbyView } from "@/test/fixtures";
+import { gameView, lobbyView } from "@/test/fixtures";
 import { GameShell } from "../GameShell";
 
 /**
@@ -92,5 +92,24 @@ describe("GameShell", () => {
     expect(
       screen.getByRole("button", { name: UI_MESSAGES.CONNECTION.OUTDATED_ACTION }),
     ).toBeInTheDocument();
+  });
+
+  it.each([
+    ["PLAYING", UI_MESSAGES.ROUND.HOLD],
+    ["LAST_GUESS", UI_MESSAGES.LAST_GUESS.REVEAL_ONE],
+    ["RESULT", UI_MESSAGES.RESULT.WORD_WAS],
+  ] as const)("renders the %s phase", (phase, text) => {
+    withSession();
+    useRoomStore.getState().applySnapshot(
+      gameView(phase, {
+        impostors: [{ id: "x", name: "Bia", guessed: false, guess: null, correct: null }],
+        winner: phase === "RESULT" ? "crew" : null,
+      }),
+      0,
+    );
+
+    renderShell();
+
+    expect(screen.getAllByText(text).length).toBeGreaterThan(0);
   });
 });

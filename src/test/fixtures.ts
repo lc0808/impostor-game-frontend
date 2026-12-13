@@ -1,4 +1,4 @@
-import type { PlayerView, RoomView } from "@/protocol/views";
+import type { PlayerView, RoomView, RoundView } from "@/protocol/views";
 
 export const ANA = "00000000-0000-4000-8000-000000000001";
 export const BIA = "00000000-0000-4000-8000-000000000002";
@@ -28,6 +28,42 @@ export function lobbyView(overrides: Partial<RoomView> = {}): RoomView {
       player({ id: BIA, name: "Bia" }),
       player({ id: CAIO, name: "Caio" }),
     ],
+    round: null,
+    scores: { [ANA]: 0, [BIA]: 0, [CAIO]: 0 },
+    categories: [
+      { id: "mixed", name: "Misturado" },
+      { id: "food", name: "Comidas" },
+      { id: "animals", name: "Animais" },
+    ],
     ...overrides,
   };
+}
+
+/**
+ * Cria a rodada vista por um jogador, com valores padrão de tripulação.
+ */
+export function roundView(overrides: Partial<RoundView> = {}): RoundView {
+  return {
+    number: 1,
+    categoryId: "food",
+    categoryName: "Comidas",
+    myRole: "crew",
+    secretWord: "Arroz",
+    impostorCount: 1,
+    impostors: null,
+    phaseEndsAt: null,
+    winner: null,
+    ...overrides,
+  };
+}
+
+/**
+ * Sala em uma fase de jogo com a rodada informada.
+ */
+export function gameView(
+  phase: RoomView["phase"],
+  round: Partial<RoundView> = {},
+  overrides: Partial<RoomView> = {},
+): RoomView {
+  return lobbyView({ phase, round: roundView(round), ...overrides });
 }

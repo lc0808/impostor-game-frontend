@@ -1,3 +1,4 @@
+import { installSoundUnlock } from "@/lib/sound";
 import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { Toaster } from "sonner";
@@ -15,9 +16,13 @@ import { getConnection } from "@/realtime/instance";
 export function App() {
   const reduced = useReducedFx();
 
+  useEffect(() => installSoundUnlock(), []);
+
   useEffect(() => {
     getConnection().start();
   }, []);
+
+  useEffect(() => installSoundUnlock(), []);
 
   useEffect(() => {
     document.documentElement.dataset.fx = reduced ? "reduced" : "full";
