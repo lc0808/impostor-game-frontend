@@ -1,7 +1,8 @@
 import { Play } from "lucide-react";
-import { toast } from "sonner";
 import { Button } from "@/components/ui/Button";
 import { fillMessage, UI_MESSAGES } from "@/constants/uiMessages";
+import { useAction } from "@/hooks/useAction";
+import { playSound } from "@/lib/sound";
 import { playersNeededToStart } from "@/lib/lobby";
 import type { RoomView } from "@/protocol/views";
 
@@ -12,6 +13,7 @@ export function HostPanel({ view }: { view: RoomView }) {
   const isHost = view.meId === view.hostId;
   const needed = playersNeededToStart(view);
   const host = view.players.find((p) => p.id === view.hostId);
+  const start = useAction("round:start");
 
   if (!isHost) {
     return (
@@ -27,7 +29,11 @@ export function HostPanel({ view }: { view: RoomView }) {
         size="lg"
         block
         disabled={needed > 0}
-        onClick={() => toast(UI_MESSAGES.LOBBY.ROUND_SOON)}
+        loading={start.pending}
+        onClick={() => {
+          playSound("start");
+          void start.run({});
+        }}
       >
         <Play className="size-5" aria-hidden />
         {UI_MESSAGES.LOBBY.START}

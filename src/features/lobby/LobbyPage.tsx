@@ -10,6 +10,7 @@ import { Logo } from "../home/Logo";
 import { FxToggle } from "../shell/FxToggle";
 import { ConfirmModal } from "./ConfirmModal";
 import { HostPanel } from "./HostPanel";
+import { SettingsPanel } from "./SettingsPanel";
 import { PlayerList } from "./PlayerList";
 import { RoomCodeHero } from "./RoomCodeHero";
 
@@ -59,6 +60,7 @@ export function LobbyPage({ view }: { view: RoomView }) {
       <RoomCodeHero code={view.code} />
       <PlayerList view={view} onKick={setKickTarget} />
       <div className="mt-auto flex flex-col gap-3">
+        <SettingsPanel view={view} />
         <HostPanel view={view} />
         <div className="flex justify-center">
           <FxToggle />
