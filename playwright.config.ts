@@ -28,10 +28,11 @@ export default defineConfig({
       reuseExistingServer: false,
     },
     {
-      command: `pnpm exec vite --port ${FRONTEND_PORT} --strictPort`,
+      command: `pnpm exec vite build --outDir dist-e2e --emptyOutDir && pnpm exec vite preview --outDir dist-e2e --port ${FRONTEND_PORT} --strictPort`,
       url: `http://localhost:${FRONTEND_PORT}`,
       env: { VITE_SOCKET_URL: `http://localhost:${BACKEND_PORT}` },
       reuseExistingServer: false,
+      timeout: 120_000,
     },
   ],
 });

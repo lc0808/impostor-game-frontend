@@ -14,6 +14,7 @@ async function peekCard(page: Page): Promise<string> {
   await page.mouse.down();
   const front = card.getByTestId("card-front");
   await expect(front).toBeVisible();
+  await expect.poll(() => front.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
   const text =
     (await front.getAttribute("data-role")) === "impostor"
       ? "IMPOSTOR"
