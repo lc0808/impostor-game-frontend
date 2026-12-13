@@ -51,21 +51,19 @@ export function SecretCard({ role, word }: SecretCardProps) {
       onKeyUp={(e) => {
         if (e.key === " " || e.key === "Enter") setHolding(false);
       }}
-      className="relative mx-auto block aspect-[3/4] w-full max-w-[19rem] touch-none select-none [perspective:1200px]"
+      className="relative mx-auto block aspect-[3/4] w-full max-w-[19rem] touch-none select-none [perspective:900px]"
     >
-      <motion.div
-        className="relative size-full [transform-style:preserve-3d]"
-        animate={reduced ? undefined : { rotateY: holding ? 180 : 0, scale: holding ? 1.03 : 1 }}
-        transition={{ type: "spring", stiffness: 260, damping: 22 }}
-      >
-        <CardBack hidden={holding && reduced} />
+      <div className="relative size-full">
         {holding ? (
-          <div
+          <motion.div
+            key="front"
             data-testid="card-front"
             data-role={role}
+            initial={reduced ? { opacity: 0 } : { rotateY: -90 }}
+            animate={reduced ? { opacity: 1 } : { rotateY: 0 }}
+            transition={{ duration: 0.14, ease: "easeOut" }}
             className={cn(
-              "absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-hidden rounded-[2rem] border-2 p-6 text-center [backface-visibility:hidden]",
-              !reduced && "[transform:rotateY(180deg)]",
+              "absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-hidden rounded-[2rem] border-2 p-6 text-center",
               impostor
                 ? "border-impostor bg-[radial-gradient(circle_at_50%_30%,#3a0716,#12101c_70%)] shadow-[var(--shadow-neon-red)]"
                 : "border-crew bg-[radial-gradient(circle_at_50%_30%,#06303a,#12101c_70%)] shadow-[var(--shadow-neon-cyan)]",
@@ -73,11 +71,7 @@ export function SecretCard({ role, word }: SecretCardProps) {
           >
             <div className="scanlines absolute inset-0 opacity-60" />
             {impostor ? (
-              <motion.div
-                className="relative flex flex-col items-center gap-3"
-                animate={reduced ? undefined : { x: [0, -3, 3, -2, 0] }}
-                transition={{ duration: 0.4, repeat: Infinity, repeatDelay: 1.6 }}
-              >
+              <div className="relative flex flex-col items-center gap-3">
                 <span className="text-muted text-xs tracking-[0.3em] uppercase">
                   {UI_MESSAGES.ROUND.YOU_ARE}
                 </span>
@@ -86,7 +80,7 @@ export function SecretCard({ role, word }: SecretCardProps) {
                   className="font-display text-impostor text-4xl font-black [text-shadow:0_0_30px_#ff2e63]"
                 />
                 <p className="text-ink/80 text-sm">{UI_MESSAGES.ROUND.IMPOSTOR_HINT}</p>
-              </motion.div>
+              </div>
             ) : (
               <div className="relative flex flex-col items-center gap-3">
                 <Eye className="text-crew size-6" aria-hidden />
@@ -96,9 +90,11 @@ export function SecretCard({ role, word }: SecretCardProps) {
                 <p className="text-ink/70 text-sm">{UI_MESSAGES.ROUND.CREW_HINT}</p>
               </div>
             )}
-          </div>
-        ) : null}
-      </motion.div>
+          </motion.div>
+        ) : (
+          <CardBack />
+        )}
+      </div>
     </button>
   );
 }
@@ -106,12 +102,11 @@ export function SecretCard({ role, word }: SecretCardProps) {
 /**
  * Verso da carta: padrão hipnótico e a instrução de segurar.
  */
-function CardBack({ hidden }: { hidden: boolean }) {
+function CardBack() {
   return (
     <div
       className={cn(
-        "border-line absolute inset-0 flex flex-col items-center justify-center gap-5 overflow-hidden rounded-[2rem] border-2 bg-[repeating-linear-gradient(45deg,#1b1830_0,#1b1830_12px,#15122a_12px,#15122a_24px)] [backface-visibility:hidden]",
-        hidden && "invisible",
+        "border-line absolute inset-0 flex flex-col items-center justify-center gap-5 overflow-hidden rounded-[2rem] border-2 bg-[repeating-linear-gradient(45deg,#1b1830_0,#1b1830_12px,#15122a_12px,#15122a_24px)]",
       )}
     >
       <div className="bg-impostor/20 absolute -top-10 size-48 rounded-full blur-3xl" />

@@ -2,6 +2,11 @@
 
 ## [Não lançado]
 
+### 🎨 Ajustes visuais
+
+- Avatares redesenhados: ficha redonda com anel colorido e a inicial sempre centralizada e legível. `[melhoria]`
+- A carta revela a palavra nítida, sem borrar nem dar aquele "reajuste" ao segurar. `[correção]`
+
 ### ✨ Funcionalidades
 
 - Jogue rodadas completas: segure a carta para ver sua palavra (ou descobrir que é o impostor), converse e, quando o host encerrar, veja quem era. `[funcionalidade principal]`
