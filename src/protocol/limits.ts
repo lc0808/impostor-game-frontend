@@ -1,0 +1,4 @@
+export const PLAYER_NAME_MAX = 20;
+export const ROOM_CODE_LENGTH = 5;
+export const ROOM_CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+export const MIN_PLAYERS_TO_START = 3;
