@@ -4,7 +4,7 @@
 
 ### 🎨 Ajustes visuais
 
-- As quatro regras de "Como funciona" ocupam duas linhas cada no computador e nos celulares maiores, e a primeira lembra que também dá para convidar por link. `[melhoria]`
+- As quatro regras de "Como funciona" ocupam duas linhas cada no computador e no celular, e a primeira lembra que também dá para convidar por link. `[melhoria]`
 - A carta revela a palavra nítida, sem borrar nem dar aquele "reajuste" ao segurar. `[correção]`
 - A carta do impostor agora é idêntica à da tripulação (mesma cor, brilho e vibração): o reflexo da tela no rosto não entrega mais ninguém. `[correção]`
 - Palavras longas se ajustam ao tamanho da carta e do resultado, sem transbordar. `[correção]`

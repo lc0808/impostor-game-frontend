@@ -11,7 +11,7 @@ export const UI_MESSAGES = {
     HOW_TO_TITLE: "Como funciona",
     HOW_TO_STEPS: [
       "Crie a sala e mande o código ou o link para a galera entrar.",
-      "Todo mundo recebe a mesma palavra. O impostor recebe só IMPOSTOR.",
+      "Todos veem a mesma palavra. O impostor só vê IMPOSTOR.",
       "Conversem, blefem, acusem. O host encerra quando quiser.",
       "O impostor revelado tem uma chance de chutar a palavra.",
     ],
