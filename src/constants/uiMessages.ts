@@ -10,7 +10,7 @@ export const UI_MESSAGES = {
     JOIN: "Entrar com código",
     HOW_TO_TITLE: "Como funciona",
     HOW_TO_STEPS: [
-      "Crie a sala e chame a galera pelo código.",
+      "Crie a sala e mande o código ou o link para a galera entrar.",
       "Todo mundo recebe a mesma palavra. O impostor recebe só IMPOSTOR.",
       "Conversem, blefem, acusem. O host encerra quando quiser.",
       "O impostor revelado tem uma chance de chutar a palavra.",
