@@ -40,7 +40,7 @@ Regras de cor:
 | `fx/LiveBackground`            | Névoa animada, holofote no ponteiro, scanlines, grão, vinheta                                                                                                                       |
 | `fx/GlitchText`                | Camadas vermelho/ciano via `::before/::after` (ocultas do leitor de tela)                                                                                                           |
 | `fx/ScrambleText`              | Letras embaralhadas antes de fixar                                                                                                                                                  |
-| `connection/ConnectionOverlay` | Faixa de reconectando/falhou                                                                                                                                                        |
+| `connection/ConnectionOverlay` | Faixa de acordando/reconectando/falhou                                                                                                                                              |
 | `connection/FullScreenMessage` | Outra aba, versão nova, carregando                                                                                                                                                  |
 
 Classes utilitárias: `.panel` (vidro escuro), `.glitch`, `.grain`, `.scanlines`.

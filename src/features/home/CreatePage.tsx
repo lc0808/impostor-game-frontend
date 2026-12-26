@@ -1,6 +1,5 @@
 import { Sparkles } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { UI_MESSAGES } from "@/constants/uiMessages";
 import { useAction } from "@/hooks/useAction";
@@ -9,6 +8,7 @@ import { PLAYER_NAME_MAX } from "@/protocol/limits";
 import { useSessionStore } from "@/store/sessionStore";
 import { enterRoom } from "./enterRoom";
 import { FormLayout } from "./FormLayout";
+import { SubmitButton } from "./SubmitButton";
 
 /**
  * Tela de criação de sala: só o nome de quem vai ser o host.
@@ -46,10 +46,10 @@ export function CreatePage() {
           setError(null);
         }}
       />
-      <Button type="submit" size="lg" block loading={create.pending}>
+      <SubmitButton pending={create.pending}>
         <Sparkles className="size-5" aria-hidden />
         {UI_MESSAGES.FORM.CREATE_SUBMIT}
-      </Button>
+      </SubmitButton>
     </FormLayout>
   );
 }

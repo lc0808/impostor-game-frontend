@@ -21,6 +21,7 @@ Telas de entrada (home, criar, entrar), o lobby e todo o comportamento de conex�
 
 ## Textos de UI (rascunho, em `UI_MESSAGES`)
 
+- Servidor acordando (primeira conexão passa de 3 s com internet): "O servidor estava em repouso e está acordando. Isso leva até 1 minuto."
 - Reconectando: "Sinal perdido… tentando voltar para a sala"
 - Outra aba: "Você abriu o jogo em outra aba." / botão "Jogar aqui"
 - Sessão expirada: "Essa sala já era. Crie outra ou entre com um novo código."

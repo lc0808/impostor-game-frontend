@@ -14,6 +14,7 @@ interface SessionState {
   roomCode: string | null;
   lastName: string;
   status: ConnectionStatus;
+  hasConnected: boolean;
   notice: SessionNotice;
   setSession(result: JoinResult, name: string): void;
   clearSession(): void;
@@ -28,11 +29,13 @@ export const useSessionStore = create<SessionState>()(
       roomCode: null,
       lastName: "",
       status: "idle",
+      hasConnected: false,
       notice: null,
       setSession: (result, name) =>
         set({ sessionToken: result.sessionToken, roomCode: result.roomCode, lastName: name }),
       clearSession: () => set({ sessionToken: null, roomCode: null }),
-      setStatus: (status) => set({ status }),
+      setStatus: (status) =>
+        set((s) => ({ status, hasConnected: s.hasConnected || status === "connected" })),
       setNotice: (notice) => set({ notice }),
     }),
     {

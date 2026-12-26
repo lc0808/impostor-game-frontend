@@ -24,6 +24,7 @@ export const UI_MESSAGES = {
     CODE_LABEL: "Código da sala",
     CODE_CHECKING: "Procurando a sala…",
     CODE_OK: "Sala encontrada",
+    CONNECTING: "Conectando…",
     CREATE_SUBMIT: "Criar e entrar",
     JOIN_SUBMIT: "Entrar na sala",
     BACK: "Voltar",
@@ -58,6 +59,7 @@ export const UI_MESSAGES = {
     ROUND_SOON: "As configurações da rodada chegam em breve.",
   },
   CONNECTION: {
+    WAKING: "O servidor estava em repouso e está acordando. Isso leva até 1 minuto.",
     RECONNECTING: "Sinal perdido… tentando voltar para a sala",
     FAILED: "Não conseguimos reconectar.",
     RETRY: "Tentar de novo",

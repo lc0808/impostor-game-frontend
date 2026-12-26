@@ -2,7 +2,6 @@ import { LogIn } from "lucide-react";
 import { useState } from "react";
 import { useParams } from "react-router";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/Button";
 import { CodeInput } from "@/components/ui/CodeInput";
 import { Input } from "@/components/ui/Input";
 import { UI_MESSAGES } from "@/constants/uiMessages";
@@ -16,6 +15,7 @@ import { PLAYER_NAME_MAX } from "@/protocol/limits";
 import { useSessionStore } from "@/store/sessionStore";
 import { enterRoom } from "./enterRoom";
 import { FormLayout } from "./FormLayout";
+import { SubmitButton } from "./SubmitButton";
 
 const CODE_ERRORS: ErrorCode[] = [
   ErrorCode.ROOM_NOT_FOUND,
@@ -103,10 +103,10 @@ export function JoinPage() {
           setNameError(null);
         }}
       />
-      <Button type="submit" variant="crew" size="lg" block loading={join.pending}>
+      <SubmitButton variant="crew" pending={join.pending}>
         <LogIn className="size-5" aria-hidden />
         {UI_MESSAGES.FORM.JOIN_SUBMIT}
-      </Button>
+      </SubmitButton>
     </FormLayout>
   );
 }

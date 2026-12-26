@@ -12,6 +12,8 @@
 
 ### ✨ Funcionalidades
 
+- Se o servidor estiver em repouso, o jogo avisa que ele está acordando e conecta sozinho quando ele volta. `[melhoria]`
+- Criar ou entrar numa sala espera a conexão ("Conectando…") em vez de dar erro. `[correção]`
 - Jogue rodadas completas: segure a carta para ver sua palavra (ou descobrir que é o impostor), converse e, quando o host encerrar, veja quem era. `[funcionalidade principal]`
 - Chute final com contagem 3-2-1, holofote no impostor e timer que treme nos últimos segundos. `[funcionalidade principal]`
 - Resultado com confete para a tripulação, tela "corrompida" quando o impostor acerta, e placar da sala. `[melhoria]`
